@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Cursor } from './components/Cursor';
@@ -25,11 +25,7 @@ function shouldSkipIntro(): boolean {
   if (typeof window === 'undefined') return true;
   if (prefersReducedMotion()) return true;
   if (window.location.hash) return true;
-  try {
-    return sessionStorage.getItem('am-intro-seen') === '1';
-  } catch {
-    return false;
-  }
+  return false;
 }
 
 export default function App() {
@@ -63,6 +59,7 @@ export default function App() {
     return () => setScrollLocked('modal', false);
   }, [selectedProject]);
 
+  const contactTimerRef = useRef<number | null>(null);
   const handleIntroDone = useCallback(() => {
     setIntroDone(true);
   }, []);
@@ -71,11 +68,27 @@ export default function App() {
     scrollToHash(hash);
   }, []);
 
+  const handleCloseProject = useCallback(() => {
+    setSelectedProject(null);
+  }, []);
+
   const handleContactFromModal = useCallback(() => {
     setSelectedProject(null);
-    window.setTimeout(() => {
+    if (contactTimerRef.current !== null) {
+      window.clearTimeout(contactTimerRef.current);
+    }
+    contactTimerRef.current = window.setTimeout(() => {
       scrollToHash('#contact');
+      contactTimerRef.current = null;
     }, prefersReducedMotion() ? 0 : 200);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (contactTimerRef.current !== null) {
+        window.clearTimeout(contactTimerRef.current);
+      }
+    };
   }, []);
 
   useLayoutEffect(() => {
@@ -127,11 +140,17 @@ export default function App() {
 
     const refresh = () => ScrollTrigger.refresh();
     const raf = requestAnimationFrame(refresh);
+    let cancelled = false;
     if (document.fonts?.ready) {
-      document.fonts.ready.then(refresh).catch(() => undefined);
+      document.fonts.ready
+        .then(() => {
+          if (!cancelled) refresh();
+        })
+        .catch(() => undefined);
     }
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(raf);
       ctx.revert();
     };
@@ -164,7 +183,7 @@ export default function App() {
       {selectedProject && (
         <ProjectModal
           project={selectedProject}
-          onClose={() => setSelectedProject(null)}
+          onClose={handleCloseProject}
           onContact={handleContactFromModal}
         />
       )}

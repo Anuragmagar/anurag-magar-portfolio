@@ -165,6 +165,21 @@ export function About({ onNavigate }: AboutProps) {
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerCancel);
 
+    // Pause the idle sway when the badge is off-screen to save work.
+    let swayObserver: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      swayObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) sway.play();
+            else sway.pause();
+          });
+        },
+        { threshold: 0.1 },
+      );
+      swayObserver.observe(cardEl);
+    }
+
     return () => {
       cardEl.removeEventListener('pointerdown', onPointerDown);
       cardEl.removeEventListener('lostpointercapture', onLostCapture);
@@ -173,6 +188,7 @@ export function About({ onNavigate }: AboutProps) {
       window.removeEventListener('pointercancel', onPointerCancel);
       window.clearTimeout(suppressTimer);
       suppressClickRef.current = false;
+      swayObserver?.disconnect();
       sway.kill();
       gsap.killTweensOf(dragEl);
       cardEl.classList.remove('is-dragging');

@@ -13,6 +13,7 @@ export function Work({ onOpenProject }: WorkProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const tiltRects = useRef(new WeakMap<HTMLElement, DOMRect>());
 
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return;
@@ -67,15 +68,20 @@ export function Work({ onOpenProject }: WorkProps) {
         },
       });
 
+      let resizeRaf = 0;
       const onResize = () => {
-        wrap.style.height = `${window.innerHeight + Math.max(0, track.scrollWidth - window.innerWidth)}px`;
-        ScrollTrigger.refresh();
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => {
+          wrap.style.height = `${window.innerHeight + Math.max(0, track.scrollWidth - window.innerWidth)}px`;
+          ScrollTrigger.refresh();
+        });
       };
 
       const observer = new ResizeObserver(onResize);
       observer.observe(track);
 
       return () => {
+        cancelAnimationFrame(resizeRaf);
         observer.disconnect();
         tween.scrollTrigger?.kill();
         tween.kill();
@@ -94,10 +100,19 @@ export function Work({ onOpenProject }: WorkProps) {
     };
   }, []);
 
+  const cacheTiltRect = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    tiltRects.current.set(event.currentTarget, event.currentTarget.getBoundingClientRect());
+  };
+
   const handleTilt = (event: ReactPointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse' || prefersReducedMotion()) return;
     const el = event.currentTarget;
-    const rect = el.getBoundingClientRect();
+    let rect = tiltRects.current.get(el);
+    if (!rect) {
+      rect = el.getBoundingClientRect();
+      tiltRects.current.set(el, rect);
+    }
     const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)) - 0.5;
     const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height)) - 0.5;
     el.style.setProperty('--tilt-x', `${(-py * 7).toFixed(2)}deg`);
@@ -110,6 +125,7 @@ export function Work({ onOpenProject }: WorkProps) {
 
   const resetTilt = (event: ReactPointerEvent<HTMLElement>) => {
     const el = event.currentTarget;
+    tiltRects.current.delete(el);
     el.style.setProperty('--tilt-x', '0deg');
     el.style.setProperty('--tilt-y', '0deg');
     el.style.setProperty('--art-x', '0px');
@@ -155,6 +171,7 @@ export function Work({ onOpenProject }: WorkProps) {
                 data-accent={project.accent}
                 role="listitem"
                 aria-labelledby={`work-${project.id}-title`}
+                onPointerEnter={cacheTiltRect}
                 onPointerMove={handleTilt}
                 onPointerLeave={resetTilt}
               >

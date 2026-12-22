@@ -563,7 +563,6 @@ main {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s ease;
-  will-change: transform;
 }
 
 .cursor.is-on-dark {
@@ -587,7 +586,7 @@ main {
   border-radius: 50%;
   background: var(--cur-dot);
   box-shadow: 0 0 0 1.5px var(--cur-dot-halo);
-  transform: translate(-50%, -50%);
+  will-change: transform;
   transition:
     opacity 0.2s ease,
     background 0.2s ease;
@@ -604,7 +603,7 @@ main {
   border: 1.5px solid var(--cur-ring);
   border-radius: 50%;
   background: transparent;
-  transform: translate(-50%, -50%);
+  will-change: transform;
   transition:
     width 0.4s var(--ease-out),
     height 0.4s var(--ease-out),

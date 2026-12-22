@@ -12,13 +12,21 @@ import { SplitHeading } from './SplitHeading';
 export function Services() {
   const [active, setActive] = useState(0);
   const previewRef = useRef<HTMLDivElement>(null);
+  const previewRectRef = useRef<DOMRect | null>(null);
   const current = services[active] ?? services[0];
+
+  const cachePreviewRect = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse') return;
+    const el = previewRef.current;
+    if (el) previewRectRef.current = el.getBoundingClientRect();
+  };
 
   const movePreview = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== 'mouse' || prefersReducedMotion()) return;
     const el = previewRef.current;
     if (!el) return;
-    const rect = el.getBoundingClientRect();
+    if (!previewRectRef.current) previewRectRef.current = el.getBoundingClientRect();
+    const rect = previewRectRef.current;
     const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width)) - 0.5;
     const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height)) - 0.5;
     el.style.setProperty('--pr-x', `${(-py * 9).toFixed(2)}deg`);
@@ -30,6 +38,7 @@ export function Services() {
   const leavePreview = () => {
     const el = previewRef.current;
     if (!el) return;
+    previewRectRef.current = null;
     el.style.setProperty('--pr-x', '0deg');
     el.style.setProperty('--pr-y', '0deg');
     el.style.setProperty('--glare-x', '50%');
@@ -106,6 +115,7 @@ export function Services() {
               ref={previewRef}
               className="service-preview"
               style={{ '--accent': current.accent } as CSSProperties}
+              onPointerEnter={cachePreviewRect}
               onPointerMove={movePreview}
               onPointerLeave={leavePreview}
             >

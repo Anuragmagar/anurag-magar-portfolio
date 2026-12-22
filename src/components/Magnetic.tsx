@@ -30,7 +30,7 @@ export function Magnetic({ children, className = '', strength = 0.28 }: Magnetic
       yTo(0);
     };
 
-    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointermove', onMove, { passive: true });
     el.addEventListener('pointerleave', onLeave);
     return () => {
       el.removeEventListener('pointermove', onMove);

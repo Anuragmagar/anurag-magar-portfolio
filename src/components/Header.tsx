@@ -16,7 +16,10 @@ export function Header({ onNavigate }: HeaderProps) {
   const lastY = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => {
+    let raf = 0;
+    let pending = false;
+    const update = () => {
+      pending = false;
       const y = window.scrollY;
       setScrolled(y > 24);
       const delta = y - lastY.current;
@@ -30,10 +33,16 @@ export function Header({ onNavigate }: HeaderProps) {
         progressRef.current.style.transform = `scaleX(${progress})`;
       }
     };
-    onScroll();
+    const onScroll = () => {
+      if (pending) return;
+      pending = true;
+      raf = requestAnimationFrame(update);
+    };
+    update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
+      cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };

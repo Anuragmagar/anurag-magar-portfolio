@@ -25,11 +25,6 @@ export function Preloader({ onDone }: PreloaderProps) {
     const tl = gsap.timeline({
       defaults: { ease: 'power3.inOut' },
       onComplete: () => {
-        try {
-          sessionStorage.setItem('am-intro-seen', '1');
-        } catch {
-          /* storage can be unavailable in private mode */
-        }
         onDone();
       },
     });

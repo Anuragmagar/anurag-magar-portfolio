@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { profile, serviceOptions } from '../data/portfolio';
 import { ArrowUpRight, Check, Copy, Spark } from './Icons';
 import { SplitHeading } from './SplitHeading';
@@ -22,6 +22,7 @@ const INITIAL_FORM: FormState = {
 };
 
 export function Contact() {
+  const copyTimerRef = useRef<number | null>(null);
   const [copied, setCopied] = useState(false);
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
@@ -39,11 +40,25 @@ export function Contact() {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        copyTimerRef.current = null;
+      }, 2200);
     } catch {
       window.location.href = `mailto:${profile.email}`;
     }
   };
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

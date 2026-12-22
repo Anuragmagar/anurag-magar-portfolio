@@ -30,14 +30,22 @@ export function Hero({ ready }: HeroProps) {
 
     fit();
     window.addEventListener('resize', fit);
+    let cancelled = false;
     if (document.fonts?.ready) {
-      document.fonts.ready.then(fit).catch(() => undefined);
+      document.fonts.ready
+        .then(() => {
+          if (!cancelled) fit();
+        })
+        .catch(() => undefined);
     }
-    return () => window.removeEventListener('resize', fit);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('resize', fit);
+    };
   }, []);
 
   return (
-    <section id="top" className={`hero ${ready ? 'is-ready' : ''}`} aria-labelledby="hero-title">
+    <section id="top" className={`hero ${ready ? 'is-ready' : ''}`} aria-labelledby="hero-title" data-cursor-theme="dark">
       <div className="hero__lines" aria-hidden="true">
         <span className="hero__line">
           <i />

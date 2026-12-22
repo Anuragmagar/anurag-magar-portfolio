@@ -508,9 +508,15 @@ function HydraulicArt() {
   );
 }
 
+const darkArtworks = new Set<ArtworkKey>(['residential', 'earthwork', 'drainage']);
+
 export function ProjectArtwork({ artwork }: { artwork: ArtworkKey }) {
   return (
-    <div className={`project-art project-art--${artwork}`} aria-hidden="true">
+    <div
+      className={`project-art project-art--${artwork}`}
+      aria-hidden="true"
+      data-cursor-theme={darkArtworks.has(artwork) ? 'dark' : undefined}
+    >
       {artwork === 'residential' && <ResidentialArt />}
       {artwork === 'takeoff' && <TakeoffArt />}
       {artwork === 'earthwork' && <EarthworkArt />}

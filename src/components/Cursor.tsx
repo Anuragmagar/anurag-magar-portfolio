@@ -3,11 +3,14 @@ import { gsap, prefersReducedMotion } from '../lib/scroll';
 
 export function Cursor() {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLSpanElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [label, setLabel] = useState('');
   const [visible, setVisible] = useState(false);
+  const [onDark, setOnDark] = useState(false);
+  const darkRef = useRef(false);
 
   useEffect(() => {
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -17,28 +20,32 @@ export function Cursor() {
 
   useLayoutEffect(() => {
     const wrap = wrapRef.current;
+    const dot = dotRef.current;
     const ring = ringRef.current;
-    if (!enabled || !wrap || !ring) return;
+    if (!enabled || !wrap || !dot || !ring) return;
 
     document.documentElement.classList.add('has-custom-cursor');
 
     const instant = prefersReducedMotion();
-    const xTo = gsap.quickTo(wrap, 'x', { duration: instant ? 0 : 0.18, ease: 'power3.out' });
-    const yTo = gsap.quickTo(wrap, 'y', { duration: instant ? 0 : 0.18, ease: 'power3.out' });
-    const rxTo = gsap.quickTo(ring, 'x', { duration: 0.55, ease: 'power3.out' });
-    const ryTo = gsap.quickTo(ring, 'y', { duration: 0.55, ease: 'power3.out' });
+    const xTo = gsap.quickTo(dot, 'x', { duration: instant ? 0 : 0.18, ease: 'power3.out' });
+    const yTo = gsap.quickTo(dot, 'y', { duration: instant ? 0 : 0.18, ease: 'power3.out' });
+    const rxTo = gsap.quickTo(ring, 'x', { duration: instant ? 0 : 0.55, ease: 'power3.out' });
+    const ryTo = gsap.quickTo(ring, 'y', { duration: instant ? 0 : 0.55, ease: 'power3.out' });
+
+    // Keep the element centres aligned with the animated x/y values.
+    gsap.set([dot, ring], { xPercent: -50, yPercent: -50 });
 
     const pointer = { x: -1, y: -1, seen: false };
-    let dark = false;
 
     // Pick the cursor color from the section under the pointer.
     const updateTheme = (x: number, y: number) => {
       const target = document.elementFromPoint(x, y);
+
       const holder = target?.closest<HTMLElement>('[data-cursor-theme]');
       const nextDark = holder?.dataset.cursorTheme === 'dark';
-      if (nextDark === dark) return;
-      dark = nextDark;
-      wrap.classList.toggle('is-on-dark', dark);
+      if (nextDark === darkRef.current) return;
+      darkRef.current = nextDark;
+      setOnDark(nextDark);
     };
 
     const onMove = (event: PointerEvent) => {
@@ -47,8 +54,8 @@ export function Cursor() {
       pointer.seen = true;
       xTo(event.clientX);
       yTo(event.clientY);
-      rxTo(0);
-      ryTo(0);
+      rxTo(event.clientX);
+      ryTo(event.clientY);
       updateTheme(event.clientX, event.clientY);
       setVisible(true);
     };
@@ -92,7 +99,7 @@ export function Cursor() {
       document.removeEventListener('pointerup', onUp);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       document.documentElement.removeEventListener('pointerenter', onEnter);
-      gsap.killTweensOf([wrap, ring]);
+      gsap.killTweensOf([dot, ring]);
     };
   }, [enabled]);
 
@@ -103,10 +110,10 @@ export function Cursor() {
       ref={wrapRef}
       className={`cursor ${visible ? 'is-visible' : ''} ${hovering ? 'is-hovering' : ''} ${
         label ? 'has-label' : ''
-      }`}
+      } ${onDark ? 'is-on-dark' : ''}`}
       aria-hidden="true"
     >
-      <span className="cursor__dot" />
+      <span ref={dotRef} className="cursor__dot" />
       <div ref={ringRef} className="cursor__ring">
         <span className="cursor__label">{label}</span>
       </div>
