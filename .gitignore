@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+.vite
+*.local
+.DS_Store
+.playwright
+test-results
+screenshots
+*.log
+.dev-server.*
+.env
+.env.*
+
+# local tool folders
+.freebuff
+.cloud-attachments
