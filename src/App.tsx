@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Cursor } from './components/Cursor';
@@ -191,6 +192,7 @@ export default function App() {
 
       <div className="noise" aria-hidden="true" />
       <Analytics />
+      <SpeedInsights />
     </>
   );
 }
