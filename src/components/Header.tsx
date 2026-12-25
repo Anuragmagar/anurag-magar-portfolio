@@ -146,8 +146,8 @@ export function Header({ onNavigate }: HeaderProps) {
               <img
                 src="/logo.png"
                 alt=""
-                width="1024"
-                height="1024"
+                width="256"
+                height="256"
                 draggable={false}
                 decoding="async"
               />

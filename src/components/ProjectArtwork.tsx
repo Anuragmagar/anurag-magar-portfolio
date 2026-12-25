@@ -1,12 +1,12 @@
 import type { ArtworkKey } from '../data/portfolio';
 
 const projectImages: Record<ArtworkKey, string> = {
-  residential: '/projects/residential.jpg',
-  takeoff: '/projects/takeoff.jpg',
-  earthwork: '/projects/earthwork.jpg',
-  grading: '/projects/grading.jpg',
-  drainage: '/projects/drainage.jpg',
-  hydraulic: '/projects/hydraulic.jpg',
+  residential: '/projects/residential.webp',
+  takeoff: '/projects/takeoff.webp',
+  earthwork: '/projects/earthwork.webp',
+  grading: '/projects/grading.webp',
+  drainage: '/projects/drainage.webp',
+  hydraulic: '/projects/hydraulic.webp',
 };
 
 export function ProjectArtwork({ artwork }: { artwork: ArtworkKey }) {

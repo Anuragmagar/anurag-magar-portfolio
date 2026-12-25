@@ -81,7 +81,7 @@ export function Hero({ ready }: HeroProps) {
           <p className="hero__intro">{profile.heroIntro}</p>
           <div className="hero__meta">
             <span>©2026</span>
-            <a href={`mailto:${profile.email}`}>Based in {profile.location}</a>
+            <span>Based in {profile.location}</span>
             <span>Freelance designer</span>
           </div>
         </div>

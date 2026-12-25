@@ -72,7 +72,7 @@ export function Footer({ onNavigate }: FooterProps) {
               }}
             >
               <span className="brand__mark" aria-hidden="true">
-                <img src="/logo.png" alt="" draggable={false} />
+                <img src="/logo.png" alt="" width="256" height="256" draggable={false} />
               </span>
               <span className="brand__text">
                 <strong>{profile.name}</strong>

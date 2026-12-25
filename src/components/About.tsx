@@ -300,8 +300,8 @@ export function About({ onNavigate }: AboutProps) {
                           <img
                             src="/logo.png"
                             alt=""
-                            width="128"
-                            height="128"
+                            width="256"
+                            height="256"
                             draggable={false}
                             decoding="async"
                           />
@@ -311,10 +311,10 @@ export function About({ onNavigate }: AboutProps) {
 
                       <div className="badge__photo">
                         <img
-                          src="/profile.png"
+                          src="/profile.webp"
                           alt="Portrait of Anurag Magar"
-                          width="1254"
-                          height="1254"
+                          width="720"
+                          height="720"
                           loading="lazy"
                           decoding="async"
                           draggable={false}
