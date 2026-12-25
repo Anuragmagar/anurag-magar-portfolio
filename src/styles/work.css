@@ -149,7 +149,7 @@
   align-items: flex-start;
   gap: clamp(1.6rem, 4vw, 4.5rem);
   width: max-content;
-  margin-top: clamp(1.1rem, 2.5vh, 2.1rem);
+  margin-top: clamp(2.6rem, 6vh, 4.6rem);
   padding-left: max(var(--gutter), calc((100% - 1680px) / 2 + var(--gutter)));
   padding-right: var(--gutter);
   will-change: transform;
@@ -403,18 +403,8 @@
   letter-spacing: -0.02em;
 }
 
-.work-ending__mark {
-  display: grid;
-  place-items: center;
-  width: 4rem;
-  height: 4rem;
+.work-ending__cta {
   margin-top: 2rem;
-  border-radius: 50%;
-  background: var(--red);
-  color: #fff;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 1rem;
 }
 
 .work__foot {
@@ -470,7 +460,7 @@
   }
 
   .work-track {
-    margin-top: 1.1rem;
+    margin-top: 1.9rem;
   }
 
   .work-card {
@@ -516,6 +506,30 @@
 
 .project-art * {
   box-sizing: border-box;
+}
+
+/* Real photos used as project card artwork */
+.project-art--photo {
+  background: var(--ink);
+}
+
+.project-art__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.78) contrast(1.06) saturate(0.94);
+  transition:
+    transform 0.6s var(--ease-out),
+    filter 0.4s ease;
+}
+
+.work-card:hover .project-art__img {
+  filter: brightness(0.86) contrast(1.06) saturate(0.98);
+}
+
+.work-card:hover .project-art__img {
+  transform: scale(1.06);
 }
 
 /* --------------------------------------------------------------------------
@@ -1788,7 +1802,7 @@
 
   .work-track {
     width: auto;
-    margin-top: 2rem;
+    margin-top: 3rem;
     padding-bottom: 1.4rem;
     overflow-x: auto;
     overflow-y: hidden;

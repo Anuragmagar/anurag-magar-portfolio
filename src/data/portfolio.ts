@@ -79,10 +79,9 @@ export const profile = {
   availability: 'Available for freelance projects',
   availabilityShort: 'Open for freelance work',
   heroIntro:
-    "I'm Anurag Magar — a civil engineering student at Tribhuvan University, Thapathali Campus, and a freelance designer on Upwork. I turn briefs into clear drawings, measurable 3D models and quantity reports you can check line by line.",
+    "I'm Anurag, a civil engineering student in Nepal and a freelancer on Upwork. Send me your sketches or site data, and I'll turn them into CAD drawings, 3D models and Excel quantity sheets.",
   aboutBio: [
-    "I'm Anurag Magar, a civil engineering student at Tribhuvan University, Thapathali Campus. I take on freelance design work through Upwork.",
-    "I turn rough sketches and site data into clear drawings, 3D models and quantity reports. I focus on site grading, stormwater drainage, hydraulic analysis and quantity takeoff.",
+    "I study civil engineering at Tribhuvan University, Thapathali Campus. My freelance work covers drafting, BIM, quantity takeoff, site grading and stormwater drainage. You get editable files and calculations you can trace.",
   ],
   aboutFacts: [
     { label: 'Study', value: 'Civil engineering · Tribhuvan University, Thapathali Campus' },
@@ -91,9 +90,9 @@ export const profile = {
     { label: 'Output', value: 'Drawings, BIM models and quantity reports' },
   ],
   socials: [
-    { label: 'Upwork', url: 'https://www.upwork.com/', handle: 'Freelance profile' },
-    { label: 'LinkedIn', url: 'https://www.linkedin.com/', handle: '/in/anuragmagar' },
-    { label: 'GitHub', url: 'https://github.com/', handle: '@anuragmagar' },
+    { label: 'Upwork', url: 'https://www.upwork.com/freelancers/~01b7aeead04bc68b29', handle: 'Freelance profile' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/anuragmagar/', handle: '/in/anuragmagar' },
+    { label: 'GitHub', url: 'https://github.com/Anuragmagar/', handle: '@anuragmagar' },
   ],
 };
 

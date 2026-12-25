@@ -389,6 +389,15 @@
   letter-spacing: -0.005em;
 }
 
+.hero__intro {
+  max-width: 31rem;
+  margin: 0 0 1.25rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
 .hero__meta {
   display: flex;
   flex-wrap: wrap;
@@ -469,6 +478,13 @@
     max-width: min(100%, 26rem);
     font-size: 2rem;
     line-height: 1.01;
+  }
+
+  .hero__intro {
+    max-width: 24rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
   }
 
   .hero__meta {

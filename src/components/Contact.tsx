@@ -121,9 +121,8 @@ export function Contact() {
             </h2>
 
             <p className="contact__lede" data-reveal data-reveal-delay="0.08">
-              Have a drawing, a model, a quantity takeoff or a drainage problem to solve? I work
-              remotely from Nepal and take on freelance projects through Upwork. Tell me what you
-              need and I&apos;ll reply with a clear scope.
+              Tell me what you&apos;re building, what files you have and when you need it. I&apos;ll
+              reply with a scope.
             </p>
 
             <div className="contact__email-row" data-reveal data-reveal-delay="0.12">

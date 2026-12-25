@@ -170,7 +170,7 @@ export default function App() {
 
         <main id="main">
           <Hero ready={introDone} onNavigate={handleNavigate} />
-          <Work onOpenProject={setSelectedProject} />
+          <Work onOpenProject={setSelectedProject} onNavigate={handleNavigate} />
           <About onNavigate={handleNavigate} />
           <Marquee items={marqueeItems} />
           <Services />

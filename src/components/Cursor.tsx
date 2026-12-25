@@ -2,15 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap, prefersReducedMotion } from '../lib/scroll';
 
 export function Cursor() {
-  const wrapRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLSpanElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const badgeRef = useRef<HTMLDivElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [hovering, setHovering] = useState(false);
   const [label, setLabel] = useState('');
   const [visible, setVisible] = useState(false);
-  const [onDark, setOnDark] = useState(false);
-  const darkRef = useRef(false);
 
   useEffect(() => {
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -19,10 +17,10 @@ export function Cursor() {
   }, []);
 
   useLayoutEffect(() => {
-    const wrap = wrapRef.current;
     const dot = dotRef.current;
     const ring = ringRef.current;
-    if (!enabled || !wrap || !dot || !ring) return;
+    const badge = badgeRef.current;
+    if (!enabled || !dot || !ring || !badge) return;
 
     document.documentElement.classList.add('has-custom-cursor');
 
@@ -31,37 +29,20 @@ export function Cursor() {
     const yTo = gsap.quickTo(dot, 'y', { duration: instant ? 0 : 0.18, ease: 'power3.out' });
     const rxTo = gsap.quickTo(ring, 'x', { duration: instant ? 0 : 0.55, ease: 'power3.out' });
     const ryTo = gsap.quickTo(ring, 'y', { duration: instant ? 0 : 0.55, ease: 'power3.out' });
+    const bxTo = gsap.quickTo(badge, 'x', { duration: instant ? 0 : 0.55, ease: 'power3.out' });
+    const byTo = gsap.quickTo(badge, 'y', { duration: instant ? 0 : 0.55, ease: 'power3.out' });
 
     // Keep the element centres aligned with the animated x/y values.
-    gsap.set([dot, ring], { xPercent: -50, yPercent: -50 });
-
-    const pointer = { x: -1, y: -1, seen: false };
-
-    // Pick the cursor color from the section under the pointer.
-    const updateTheme = (x: number, y: number) => {
-      const target = document.elementFromPoint(x, y);
-
-      const holder = target?.closest<HTMLElement>('[data-cursor-theme]');
-      const nextDark = holder?.dataset.cursorTheme === 'dark';
-      if (nextDark === darkRef.current) return;
-      darkRef.current = nextDark;
-      setOnDark(nextDark);
-    };
+    gsap.set([dot, ring, badge], { xPercent: -50, yPercent: -50 });
 
     const onMove = (event: PointerEvent) => {
-      pointer.x = event.clientX;
-      pointer.y = event.clientY;
-      pointer.seen = true;
       xTo(event.clientX);
       yTo(event.clientY);
       rxTo(event.clientX);
       ryTo(event.clientY);
-      updateTheme(event.clientX, event.clientY);
+      bxTo(event.clientX);
+      byTo(event.clientY);
       setVisible(true);
-    };
-
-    const onScroll = () => {
-      if (pointer.seen) updateTheme(pointer.x, pointer.y);
     };
 
     const onOver = (event: PointerEvent) => {
@@ -83,7 +64,6 @@ export function Cursor() {
     const onEnter = () => setVisible(true);
 
     window.addEventListener('pointermove', onMove, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
     document.addEventListener('pointerover', onOver, { passive: true });
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('pointerup', onUp);
@@ -93,13 +73,12 @@ export function Cursor() {
     return () => {
       document.documentElement.classList.remove('has-custom-cursor');
       window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('scroll', onScroll);
       document.removeEventListener('pointerover', onOver);
       document.removeEventListener('pointerdown', onDown);
       document.removeEventListener('pointerup', onUp);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       document.documentElement.removeEventListener('pointerenter', onEnter);
-      gsap.killTweensOf([dot, ring]);
+      gsap.killTweensOf([dot, ring, badge]);
     };
   }, [enabled]);
 
@@ -107,14 +86,14 @@ export function Cursor() {
 
   return (
     <div
-      ref={wrapRef}
       className={`cursor ${visible ? 'is-visible' : ''} ${hovering ? 'is-hovering' : ''} ${
         label ? 'has-label' : ''
-      } ${onDark ? 'is-on-dark' : ''}`}
+      }`}
       aria-hidden="true"
     >
       <span ref={dotRef} className="cursor__dot" />
-      <div ref={ringRef} className="cursor__ring">
+      <div ref={ringRef} className="cursor__ring" />
+      <div ref={badgeRef} className="cursor__badge">
         <span className="cursor__label">{label}</span>
       </div>
     </div>

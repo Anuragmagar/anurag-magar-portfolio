@@ -128,7 +128,7 @@ export function Header({ onNavigate }: HeaderProps) {
             aria-label={`${profile.name} — back to top`}
             onClick={(event) => handleAnchor(event, '#top')}
           >
-            <span className="brand__mark" aria-hidden="true">
+            <span className="brand__mark brand__mark--text" aria-hidden="true">
               <span className="brand__word">
                 <span className="brand__letter">A</span>
                 <span className="brand__extra">
@@ -141,6 +141,16 @@ export function Header({ onNavigate }: HeaderProps) {
                   <span>AGAR</span>
                 </span>
               </span>
+            </span>
+            <span className="brand__mark brand__mark--logo" aria-hidden="true">
+              <img
+                src="/logo.png"
+                alt=""
+                width="1024"
+                height="1024"
+                draggable={false}
+                decoding="async"
+              />
             </span>
           </a>
 

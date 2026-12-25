@@ -170,6 +170,11 @@ button {
   isolation: isolate;
 }
 
+/* Paper backdrop inside #root so blend-mode layers have a full backdrop */
+.site {
+  background: var(--paper);
+}
+
 main {
   display: block;
   overflow-x: clip;
@@ -550,91 +555,104 @@ main {
   }
 }
 
+/*
+ * Difference cursor: dot and ring are white with mix-blend-mode: difference, so
+ * they invert automatically over light, dark, red and image backgrounds.
+ * The .cursor wrapper must NOT create a stacking context (no position, z-index
+ * or opacity), otherwise the blend would only see the wrapper's empty backdrop.
+ * The label badge is a separate layer above the blend, so the red disc and white
+ * text keep their real colors when the cursor says "View work" and similar.
+ */
 .cursor {
-  --cur-ring: rgba(20, 17, 15, 0.55);
-  --cur-ring-hover: var(--ink);
-  --cur-dot: var(--red);
-  --cur-dot-halo: rgba(247, 243, 236, 0.95);
-  --cur-hover-bg: rgba(20, 17, 15, 0.07);
+  pointer-events: none;
+}
+
+.cursor__dot {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 10001;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-.cursor.is-on-dark {
-  --cur-ring: rgba(247, 243, 236, 0.68);
-  --cur-ring-hover: var(--paper);
-  --cur-dot: var(--paper);
-  --cur-dot-halo: rgba(20, 17, 15, 0.4);
-  --cur-hover-bg: rgba(247, 243, 236, 0.14);
-}
-
-.cursor.is-visible {
-  opacity: 1;
-}
-
-.cursor__dot {
-  position: absolute;
-  top: 0;
-  left: 0;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--cur-dot);
-  box-shadow: 0 0 0 1.5px var(--cur-dot-halo);
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0;
   will-change: transform;
-  transition:
-    opacity 0.2s ease,
-    background 0.2s ease;
+  transition: opacity 0.2s ease;
+}
+
+.cursor.is-visible .cursor__dot {
+  opacity: 1;
 }
 
 .cursor__ring {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
-  display: grid;
-  place-items: center;
+  z-index: 10001;
   width: 34px;
   height: 34px;
-  border: 1.5px solid var(--cur-ring);
+  border: 1.5px solid #fff;
   border-radius: 50%;
   background: transparent;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0;
   will-change: transform;
   transition:
     width 0.4s var(--ease-out),
     height 0.4s var(--ease-out),
     background 0.3s ease,
-    border-color 0.3s ease,
     opacity 0.25s ease;
+}
+
+.cursor.is-visible .cursor__ring {
+  opacity: 1;
 }
 
 .cursor.is-hovering .cursor__ring {
   width: 58px;
   height: 58px;
-  background: var(--cur-hover-bg);
-  border-color: var(--cur-ring-hover);
+  background: rgba(255, 255, 255, 0.14);
 }
 
-.cursor.has-label .cursor__ring,
-.cursor.has-label.is-hovering .cursor__ring {
+/* When a label is shown, the badge takes over from the blended dot and ring */
+.cursor.has-label .cursor__dot,
+.cursor.has-label .cursor__ring {
+  opacity: 0;
+}
+
+.cursor__badge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10002;
+  display: grid;
+  place-items: center;
   width: 84px;
   height: 84px;
-  border-color: var(--red);
+  border: 1.5px solid var(--red);
+  border-radius: 50%;
   background: var(--red);
   box-shadow: 0 10px 34px -8px rgba(224, 34, 45, 0.85);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition:
+    opacity 0.2s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
 }
 
-.cursor.has-label.is-hovering .cursor__ring {
+.cursor.has-label .cursor__badge {
+  opacity: 1;
+}
+
+.cursor.has-label.is-hovering .cursor__badge {
   background: var(--red-bright);
   border-color: var(--red-bright);
-}
-
-.cursor.has-label .cursor__dot {
-  opacity: 0;
 }
 
 .cursor__label {
@@ -662,6 +680,7 @@ main {
   width: 28px !important;
   height: 28px !important;
 }
+
 
 /* ==========================================================================
    Preloader
@@ -736,8 +755,21 @@ main {
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+}
+
+.preloader__logo-sweep {
+  fill: none;
+  stroke: var(--red-bright);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.preloader__logo-burst {
+  fill: none;
+  stroke: var(--red-bright);
+  stroke-width: 1.6;
+  opacity: 0;
 }
 
 .preloader__logo-dot {
@@ -1008,6 +1040,29 @@ main {
 .brand--monogram:focus-visible .brand__mark {
   transform: none;
   letter-spacing: 0.11em;
+}
+
+/* Scrolled header shows the logo instead of the AM monogram text */
+.brand--monogram .brand__mark--logo {
+  display: none;
+}
+
+.brand--monogram .brand__mark--logo img {
+  transform: scale(1.15);
+}
+
+.header.is-scrolled .brand--monogram .brand__mark--text {
+  display: none;
+}
+
+.header.is-scrolled .brand--monogram .brand__mark--logo {
+  display: block;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  letter-spacing: normal;
 }
 
 .brand__word {

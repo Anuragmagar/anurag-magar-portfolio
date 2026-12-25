@@ -297,9 +297,16 @@ export function About({ onNavigate }: AboutProps) {
                       <span className="badge__slot" aria-hidden="true" />
                       <div className="badge__top">
                         <span className="badge__mark" aria-hidden="true">
-                          A
+                          <img
+                            src="/logo.png"
+                            alt=""
+                            width="128"
+                            height="128"
+                            draggable={false}
+                            decoding="async"
+                          />
                         </span>
-                        <span className="badge__handle">anuragmagar</span>
+                        <span className="badge__handle">@anuragmagar</span>
                       </div>
 
                       <div className="badge__photo">
@@ -326,7 +333,7 @@ export function About({ onNavigate }: AboutProps) {
                       <dl className="badge__meta">
                         <div>
                           <dt>based in</dt>
-                          <dd>Nepal · NPT</dd>
+                          <dd>Nepal · NP</dd>
                         </div>
                         <div>
                           <dt>open to</dt>

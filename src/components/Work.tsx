@@ -7,9 +7,10 @@ import { SplitHeading } from './SplitHeading';
 
 interface WorkProps {
   onOpenProject: (project: Project) => void;
+  onNavigate: (hash: string) => void;
 }
 
-export function Work({ onOpenProject }: WorkProps) {
+export function Work({ onOpenProject, onNavigate }: WorkProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
@@ -212,12 +213,23 @@ export function Work({ onOpenProject }: WorkProps) {
               </article>
             ))}
 
-            <div className="work-ending" aria-hidden="true">
+            <div className="work-ending">
               <span className="work-ending__small">That&apos;s the project index.</span>
               <span className="work-ending__big">
                 Your project <em>next?</em>
               </span>
-              <span className="work-ending__mark">AM©</span>
+              <a
+                href="#contact"
+                className="btn btn--red work-ending__cta"
+                data-cursor="Say hi"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate('#contact');
+                }}
+              >
+                <span>Say hi</span>
+                <ArrowUpRight />
+              </a>
             </div>
           </div>
 

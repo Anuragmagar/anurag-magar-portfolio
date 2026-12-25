@@ -76,8 +76,9 @@ export function Hero({ ready }: HeroProps) {
 
         <div className="hero__content">
           <p id="hero-title" className="hero__headline">
-            Engineering <em>drawings</em> that move from sketch to build.
+            Civil <em>drawings</em>, quantity takeoffs and drainage design you can check.
           </p>
+          <p className="hero__intro">{profile.heroIntro}</p>
           <div className="hero__meta">
             <span>©2026</span>
             <a href={`mailto:${profile.email}`}>Based in {profile.location}</a>
