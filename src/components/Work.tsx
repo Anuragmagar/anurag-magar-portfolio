@@ -227,7 +227,7 @@ export function Work({ onOpenProject, onNavigate }: WorkProps) {
                   onNavigate('#contact');
                 }}
               >
-                <span>Say hi</span>
+                <span>Say Hi!</span>
                 <ArrowUpRight />
               </a>
             </div>
